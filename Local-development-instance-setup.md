@@ -19,6 +19,8 @@ services:
             LAS2PEER_PORT: "9011"
     contact-service:
         image: registry.tech4comp.dbis.rwth-aachen.de/rwthacis/las2peer-contact-service:master
+        depends_on:
+            - user-information-service
         ports:
             - 8081:8081
             - 9012:9012
@@ -29,7 +31,7 @@ services:
     project-service:
         image: registry.tech4comp.dbis.rwth-aachen.de/rwthacis/las2peer-project-service:develop
         depends_on:
-            - contact-service
+            - user-information-service
         ports:
             - 8082:8082
             - 9013:9013
